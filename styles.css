@@ -1,0 +1,205 @@
+/* Reset básico y fuente del sistema para que se vea bien en todo navegador */
+* {
+  box-sizing: border-box;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #1f2933, #111827);
+  color: #111827;
+}
+
+/* ---- Flip card: la magia está acá ----
+   perspective da la sensación de profundidad 3D */
+.flip-container {
+  perspective: 1000px;
+  width: 100%;
+  max-width: 380px;
+}
+
+.flip-inner {
+  position: relative;
+  width: 100%;
+  min-height: 420px;
+  transform-style: preserve-3d;  /* imprescindible para que los hijos roten en 3D */
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);  /* curva suave al girar */
+}
+
+.flip-inner.flipped {
+  transform: rotateY(180deg);  /* el giro de 180° cuando hace click */
+}
+
+/* backface-visibility: esconde la cara de atrás mientras gira (si no, se ve al revés) */
+.flip-face {
+  position: absolute;
+  width: 100%;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.flip-front {
+  transform: rotateY(0deg);
+}
+
+/* la trasera empieza a 180° para que cuando el padre gire, quede bien de frente */
+.flip-back {
+  transform: rotateY(180deg);
+  left: 0;
+  top: 0;
+}
+
+.card-inner {
+  background: #ffffff;
+  width: 100%;
+  padding: 2.5rem 2rem;
+  border-radius: 16px;
+  box-shadow:
+    0 10px 30px rgba(15, 23, 42, 0.25),
+    0 0 0 1px rgba(15, 23, 42, 0.05);
+}
+
+.title {
+  margin: 0 0 0.25rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+  text-align: center;
+  color: #111827;
+}
+
+.subtitle {
+  margin: 0 0 1.8rem;
+  font-size: 0.9rem;
+  text-align: center;
+  color: #6b7280;
+}
+
+.field {
+  margin-bottom: 1.2rem;
+}
+
+.label {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #4b5563;
+}
+
+.input {
+  width: 100%;
+  padding: 0.65rem 0.75rem;
+  border-radius: 10px;
+  border: 1px solid #d1d5db;
+  font-size: 0.95rem;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+  background-color: #f9fafb;
+}
+
+/* foco con ring morado/índigo para accesibilidad */
+.input:focus {
+  border-color: #4f46e5;
+  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.18);
+  background-color: #ffffff;
+}
+
+.input::placeholder {
+  color: #9ca3af;
+}
+
+.extras {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.4rem;
+  font-size: 0.8rem;
+}
+
+.remember {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  color: #4b5563;
+}
+
+.remember input {
+  width: 14px;
+  height: 14px;
+  cursor: pointer;
+}
+
+.link {
+  color: #4f46e5;
+  text-decoration: none;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.link:hover {
+  text-decoration: underline;
+}
+
+.button {
+  width: 100%;
+  padding: 0.7rem;
+  border-radius: 999px;
+  border: none;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #ffffff;
+  background: linear-gradient(135deg, #4f46e5, #6366f1);
+  cursor: pointer;
+  transition: transform 0.1s ease, box-shadow 0.15s ease, opacity 0.2s ease;
+  box-shadow: 0 10px 20px rgba(79, 70, 229, 0.35);
+}
+
+.button:hover {
+  opacity: 0.95;
+  box-shadow: 0 12px 24px rgba(79, 70, 229, 0.45);
+  transform: translateY(-1px);
+}
+
+.button:active {
+  transform: translateY(0);
+  box-shadow: 0 6px 14px rgba(79, 70, 229, 0.35);
+}
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 1.5rem 0 1.1rem;
+  font-size: 0.8rem;
+  color: #9ca3af;
+}
+
+.divider::before,
+.divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: #e5e7eb;
+}
+
+.footer-text {
+  margin: 0;
+  text-align: center;
+  font-size: 0.8rem;
+  color: #6b7280;
+}
+
+/* responsive: un poco más de aire en móvil */
+@media (max-width: 480px) {
+  .flip-container {
+    margin: 0 1rem;
+  }
+
+  .card-inner {
+    padding: 2rem 1.5rem;
+  }
+}

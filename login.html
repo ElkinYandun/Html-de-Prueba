@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Login sencillo</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Contenedor con perspectiva 3D para el flip -->
+  <div class="flip-container">
+    <!-- El div que rota 180° al hacer click en "Crear cuenta" / "Iniciar sesión" -->
+    <div class="flip-inner" id="flipInner">
+      <!-- Cara frontal: Login -->
+      <div class="flip-face flip-front">
+        <div class="card-inner">
+          <h1 class="title">Iniciar sesión</h1>
+          <p class="subtitle">Ingresa tus datos para continuar.</p>
+
+          <form>
+            <div class="field">
+              <label for="email" class="label">Correo electrónico</label>
+              <input
+                type="email"
+                id="email"
+                class="input"
+                placeholder="tu-correo@ejemplo.com"
+              />
+            </div>
+
+            <div class="field">
+              <label for="password" class="label">Contraseña</label>
+              <input
+                type="password"
+                id="password"
+                class="input"
+                placeholder="••••••••"
+              />
+            </div>
+
+            <div class="extras">
+              <label class="remember">
+                <input type="checkbox" />
+                <span>Recordarme</span>
+              </label>
+              <a class="link">¿Olvidaste tu contraseña?</a>
+            </div>
+
+            <button type="button" class="button">Entrar</button>
+
+            <div class="divider">o</div>
+
+            <p class="footer-text">
+              ¿No tienes cuenta?
+              <!-- flip-trigger: el JS escucha estos clicks para girar la tarjeta -->
+              <a class="link flip-trigger" data-action="flip">Crear una cuenta</a>
+            </p>
+          </form>
+        </div>
+      </div>
+
+      <!-- Cara trasera: Crear cuenta -->
+      <div class="flip-face flip-back">
+        <div class="card-inner">
+          <h1 class="title">Crear cuenta</h1>
+          <p class="subtitle">Regístrate para comenzar.</p>
+
+          <form>
+            <div class="field">
+              <label for="signup-name" class="label">Nombre completo</label>
+              <input
+                type="text"
+                id="signup-name"
+                class="input"
+                placeholder="Tu nombre"
+              />
+            </div>
+
+            <div class="field">
+              <label for="signup-email" class="label">Correo electrónico</label>
+              <input
+                type="email"
+                id="signup-email"
+                class="input"
+                placeholder="tu-correo@ejemplo.com"
+              />
+            </div>
+
+            <div class="field">
+              <label for="signup-password" class="label">Contraseña</label>
+              <input
+                type="password"
+                id="signup-password"
+                class="input"
+                placeholder="••••••••"
+              />
+            </div>
+
+            <button type="button" class="button">Registrarse</button>
+
+            <div class="divider">o</div>
+
+            <p class="footer-text">
+              ¿Ya tienes cuenta?
+              <!-- mismo trigger para volver al login -->
+              <a class="link flip-trigger" data-action="flip">Iniciar sesión</a>
+            </p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
